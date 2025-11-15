@@ -1,0 +1,129 @@
+/* GLOBAL DARK MODE */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🌙 GLOBAL DARK THEME WITH PURPLE GRADIENT BACKGROUND */
+
+body {
+  background: radial-gradient(circle at top, #1b112a 0%, #0f0f11 40%, #0a0a0c 100%);
+  color: #f1f1f4;
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+}
+
+/* Glass section backgrounds like Skills.css */
+section {
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 40px;
+  padding: 60px 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(150, 150, 180, 0.12);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+/* 💜 Purple glowing border used in Skills.css, now on all cards */
+
+.about-card,
+.contact-card,
+.exp-card,
+.project-card,
+.skills-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(150, 130, 255, 0.18);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 28px rgba(120, 70, 200, 0.25);
+}
+
+
+/* NAVBAR */
+nav {
+  background: #1a1a1c;
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid #2c2c2e;
+}
+
+nav a {
+  text-decoration: none;
+  color: #f5f5f5;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: 0.3s ease;
+}
+
+nav a:hover {
+  background: #2b2b2f;
+}
+
+/* MAIN CONTENT */
+main {
+  padding: 20px;
+}
+
+/* Card / Section defaults for all components */
+section {
+  color: #e5e7eb;
+}
+
+section h1,
+section h2,
+section h3 {
+  color: #ffffff;
+}
+
+/* universal cards */
+div[class*="card"],
+.project-card,
+.contact-card,
+.about-card {
+  background: #18181b !important;
+  color: #e5e7eb !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid #2b2b30 !important;
+}
+
+/* Buttons */
+.btn.primary {
+  background: #7c3aed !important;
+  color: #fff !important;
+}
+
+.btn.ghost {
+  background: transparent !important;
+  color: #a78bfa !important;
+  border: 1px solid rgba(167, 139, 250, 0.3) !important;
+}
+
+/* Social / Links */
+a {
+  color: #a78bfa;
+}
+
+.skill-bar {
+  background: #27272a !important;
+}
+
+.skill-fill {
+  background: linear-gradient(90deg, #8b5cf6, #6d28d9) !important;
+}
+
+/* Project thumbnails fallback */
+.project-thumb {
+  background: #27272a !important;
+}
+/* 🌫 Beautiful soft purple fog overlay like modern portfolios */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(124, 58, 237, 0.12), transparent),
+              radial-gradient(circle at 70% 80%, rgba(168, 85, 247, 0.08), transparent);
+  pointer-events: none;
+  z-index: -1;
+}

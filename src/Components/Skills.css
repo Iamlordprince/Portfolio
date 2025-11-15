@@ -1,0 +1,168 @@
+/* Minimal Skills.css — drop into your project to replace the existing skills styles */
+
+/* Fallback token set (will inherit if you already set these in a global file) */
+:root{
+  --bg: #0b0c0f;
+  --card: #0f1720;
+  --muted: #a6b0be;
+  --text: #e6eef8;
+  --accent: #7c3aed;
+  --radius: 10px;
+  --gap: 18px;
+  --glass: rgba(255,255,255,0.03);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+}
+
+/* Section wrapper */
+.skills-wrap{
+  background: var(--bg);
+  color: var(--text);
+  padding: 44px 16px;
+}
+
+/* Inner container */
+.skills-inner{
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Heading */
+.skills-heading{
+  font-size: 22px;
+  margin: 0 0 14px 0;
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Grid layout for cards */
+.skills-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* Card */
+.skills-card{
+  background: transparent;
+  border: 1px solid var(--glass);
+  padding: 14px;
+  border-radius: var(--radius);
+  box-sizing: border-box;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Wide card (soft skills + links) */
+.skills-card.wide{
+  grid-column: span 3;
+}
+
+/* Title + subtitle */
+.card-title{
+  margin: 0;
+  font-size: 16px;
+  color: var(--text);
+  font-weight: 700;
+}
+.card-sub{
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Skill row */
+.skill-list{ display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+.skill-row{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Meta row (name and percent) */
+.skill-meta{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 13px;
+}
+.skill-name{ color: var(--text); font-weight:700; }
+.skill-percent{ color: var(--muted); font-size: 12px; }
+
+/* Bar track */
+.skill-bar{
+  height: 8px;
+  background: rgba(255,255,255,0.025);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.01);
+}
+
+/* Fill */
+.skill-fill{
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, #5b21b6 100%);
+  border-radius: 999px;
+  transform-origin: left center;
+  transition: width 480ms cubic-bezier(.2,.9,.2,1);
+  box-shadow: 0 1px 8px rgba(124,58,237,0.06);
+}
+
+/* Soft skills list */
+.soft-list{
+  margin: 8px 0 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Profile link pills */
+.profile-links{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.link-pill{
+  display:inline-block;
+  padding:8px 10px;
+  border-radius:10px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:13px;
+  white-space:nowrap;
+}
+.link-pill.ghost{
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(124,58,237,0.08);
+}
+
+/* Minimal interactive lifts */
+.skills-card, .link-pill{
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.skills-card:hover{ transform: translateY(-4px); }
+.link-pill:hover{ transform: translateY(-3px); opacity: 0.98; }
+
+/* Responsive: collapse to 1 column on small screens */
+@media (max-width: 920px){
+  .skills-grid{
+    grid-template-columns: 1fr;
+  }
+  .skills-card.wide{ grid-column: auto; }
+  .skills-inner{ padding: 0 6px; }
+}
+
+/* Accessibility: prefers reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .skill-fill, .skills-card, .link-pill{ transition: none !important; animation: none !important; }
+}
